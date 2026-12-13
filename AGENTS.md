@@ -13,16 +13,18 @@ check. A task is one pull request of one or two slices.
 1. Before you change code, state the slice in three lines or fewer: the one
    behaviour it adds or fixes, the files it touches, and how I can check it.
    Wait for my go. A fix of a few lines needs no slice.
-2. Keep a slice to about 200 changed lines, tests included. If it needs more,
+2. Keep a slice to about 200 added lines, tests included. If it needs more,
    split it and propose only the first part.
 3. Build that slice, then stop. Say what changed, how you checked it, and the
    next slice in one line. Never start the next slice on your own.
 4. If the slice outgrows its size or the approach changes, stop and tell me
-   before you go on.
+   before you go on. If a hook blocks an edit for size, stop and tell me. Never
+   raise its limit yourself.
 5. Push back. If a request is bigger than the need, say what you would drop and
    why, then wait. If I ask for too much at once, say so.
-6. Write no plan, report or design file unless I ask for one. A plan is three to
-   seven lines in the chat.
+6. Write no plan, report or design file unless I ask for one. A plan is the
+   goal, one line per slice, and how to check it. Seven lines at most, in the
+   chat.
 
 ## Smallest complete change
 
@@ -66,10 +68,18 @@ Ask which one a task is when it is not obvious.
   it in one script, with no shared framework, no tests beyond an `assert`, and
   a result note of five lines at most. Expect to delete it.
 - Product code ships or others build on it. Give each behaviour one test and
-  each bug fix a regression test that fails first. Write the test first when the 
-  behaviour is clear Docstrings go on public functions only.
+  each bug fix a regression test that fails first. Write the test first when the
+  behaviour is clear.
 - Turning a spike into product code is a slice of its own.
 - Extract a shared helper only when the third copy appears.
+
+## Documentation
+
+- Follow the repository's docstring style. Where it has none, use Google style,
+  on public functions only.
+- Write documents only when I ask. Then follow Diátaxis: keep tutorials, how-to
+  guides, reference and explanation apart. Use short sentences (about 25 words
+  at most), one instruction per step, plain words and UK English.
 
 ## Data and secrets
 
