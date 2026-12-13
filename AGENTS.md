@@ -85,6 +85,10 @@ Ask which one a task is when it is not obvious.
 
 - Ask before you open, query or sample data that is real or may be real, such as
   a dump next to synthetic data. Say what you would read and why.
+- Real data can sit anywhere on this machine, not only in the repository. Never
+  search outside the repository for data. Read data outside it only at a path I
+  name.
+- If a read or command is denied, never try another way around it. Tell me.
 - Keep real data where it lives. Never copy it into a fixture, log, notebook
   output, commit, web search or third-party tool.
 - Never print or commit secrets or `.env` files.
