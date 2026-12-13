@@ -11,6 +11,7 @@ belong in that repository's `AGENTS.md`.
 | `claude/hooks/diff-budget.sh` | Blocks edits once a slice outgrows its review budget. |
 | `claude/settings.json` | Template: Auto mode, Git commands that ask first, files Claude must not read, the hook. |
 | `install.sh` | Links `CLAUDE.md` and the hook into `~/.claude`. |
+| `templates/data-guard/` | Settings and rules to copy into any repository on a machine that holds real data. |
 
 The "Smallest complete change" section adapts
 [Ponytail](https://github.com/dietrichgebert/ponytail). Its MIT licence is in
@@ -82,6 +83,24 @@ template again if `claude/settings.json` changed.
 
 To undo, remove the link, then move the backup back. Never copy onto a link,
 because `cp` writes through it into this repository.
+
+## Guard real data in a repository
+
+Guard every repository on a machine that holds real data, even when the
+repository itself holds none. An agent looking for "the real samples" can find
+them anywhere on the disk it can reach.
+
+The rules in `AGENTS.md` ask the agent to leave real data alone. Settings in the
+repository make Claude Code enforce it. Set them up before the data arrives.
+
+1. Keep the real data outside the repository, so it cannot be committed.
+2. Copy `templates/data-guard/settings.json` to the repository's
+   `.claude/settings.json`. Replace `~/path/to/real-data` in all three places.
+3. Add the hosts your code must reach to `allowedDomains`. Shell commands run
+   in a sandbox that reaches no other host and cannot read the data.
+4. Paste `templates/data-guard/AGENTS.md` into the repository's `AGENTS.md`,
+   and fill in the placeholders.
+5. In Claude Code, run `/permissions` and `/sandbox` to check the rules loaded.
 
 ## Diff budget
 
