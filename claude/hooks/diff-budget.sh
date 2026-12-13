@@ -25,7 +25,9 @@ tracked="$(git diff --numstat "$base" | awk -v lock="$lock" '$1 != "-" && $3 !~ 
 untracked=0
 while IFS= read -r path; do
   [[ "$path" =~ $lock ]] && continue
-  untracked=$((untracked + $(grep -Ic '' "$path" 2>/dev/null || echo 0)))
+  # grep prints 0 and exits 1 for an empty or binary file, so read only its count.
+  count="$(grep -Ic '' "$path" 2>/dev/null)"
+  untracked=$((untracked + ${count:-0}))
 done < <(git ls-files --others --exclude-standard)
 
 added=$((tracked + untracked))

@@ -54,6 +54,13 @@ fresh="$work/fresh"
 mkdir -p "$fresh" && git -C "$fresh" init -q && lines 450 "$fresh/x.py"
 expect 2 "works before the first commit" "$fresh/x.py"
 
+odd="$work/odd"
+mkdir -p "$odd" && git -C "$odd" init -q
+: >"$odd/a-empty" && lines 500 "$odd/z-large.py"
+expect 2 "counts past an empty untracked file" "$odd/z-large.py"
+rm "$odd/a-empty" && printf 'x\0y' >"$odd/a-image.bin"
+expect 2 "counts past a binary untracked file" "$odd/z-large.py"
+
 mkdir -p "$work/loose" && lines 900 "$work/loose/x.py"
 expect 0 "allows files outside a repository" "$work/loose/x.py"
 

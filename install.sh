@@ -14,7 +14,10 @@ if [ "$repo" != "$(cd "$HOME" && pwd -P)/agent-config" ]; then
 fi
 
 link() {
-  if [ -e "$2" ] && [ ! -L "$2" ]; then mv "$2" "$2.bak" && echo "moved $2 to $2.bak"; fi
+  if [ -e "$2" ] && [ ! -L "$2" ]; then
+    [ ! -e "$2.bak" ] || { echo "error: $2.bak exists, so move it away first" >&2; exit 1; }
+    mv "$2" "$2.bak" && echo "moved $2 to $2.bak"
+  fi
   ln -sfn "$repo/$1" "$2"
 }
 

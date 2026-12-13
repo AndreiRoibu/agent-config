@@ -60,7 +60,8 @@ Two more good habits to have:
    ./install.sh
    ```
 
-   `install.sh` moves a file it replaces to `<name>.bak`. It is safe to rerun.
+   `install.sh` moves a file it replaces to `<name>.bak`, and stops if that
+   backup already exists. It is safe to rerun.
 3. Apply the settings template. Claude Code writes to its settings file, so a
    link would send those writes here. This command keeps the machine's extra
    folders, takes the rest from the template and saves the old file as
