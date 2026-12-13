@@ -11,6 +11,7 @@ belong in that repository's `AGENTS.md`.
 | `claude/hooks/diff-budget.sh` | Blocks edits once a slice outgrows its review budget. |
 | `claude/settings.json` | Template: Auto mode, Git commands that ask first, files Claude must not read, the hook. |
 | `install.sh` | Links `CLAUDE.md` and the hook into `~/.claude`. |
+| `templates/prompts.md` | Prompts to copy for a slice, a spike and a review. |
 | `templates/data-guard/` | Settings and rules to copy into any repository on a machine that holds real data. |
 
 The "Smallest complete change" section adapts
@@ -31,13 +32,16 @@ I usually squash a task's commits into one when I merge.
 A session runs one slice:
 
 1. I write a brief that fits on one screen: the goal, the one output I will
-   show, and what is out of scope. If it needs more, it is two tasks.
+   show, and what is out of scope. If it needs more, it is two tasks. I start
+   from the slice prompt in `templates/prompts.md`.
 2. The agent states the slice in three lines. I say go.
 3. The agent builds the slice, then stops.
 4. I review the diff in VS Code's Source Control panel and commit it. If I
    would write "not reviewed" in the message, I review it or throw it away.
 5. I start a new session, or run `/clear`, for the next slice. A one-line
    pointer to the last commit is enough context.
+
+Before I merge a pull request, I run the review prompt in a fresh session.
 
 Two more good habits to have:
 
