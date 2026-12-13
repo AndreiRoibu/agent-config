@@ -140,6 +140,25 @@ To remove the setup completely, delete every link and copy listed in
 | `codex/config.toml` | `~/.codex/config.toml` | template |
 | `routines.md` | none | paste into scheduled routines |
 
+### Diff budget
+
+`diff-budget.sh` keeps each slice small enough to review. Before Claude edits a
+file, it counts the added lines not yet committed in that file's repository. It
+counts staged and unstaged changes and new files git does not ignore. It skips
+deleted lines, lock files and binary files. Over 400 lines, the edit is blocked
+and Claude must stop and ask you to review and commit, or to split the work.
+
+To allow more in one repository, for example for a large rename, run this in
+that repository:
+
+```bash
+git config agentconfig.diffbudget 1500
+```
+
+The setting lives in `.git/config`, so the team never sees it. Remove it with
+`git config --unset agentconfig.diffbudget` when the large change is done.
+Claude must ask before it runs either command.
+
 ### Claude Code hooks
 
 All four run in every repository. Three need `jq`, and the Markdown check
@@ -150,6 +169,7 @@ needs `python3`.
 | `block-catastrophic-bash.sh` | Before every shell command | Blocks only catastrophic commands (`rm -rf /` or `~`, system directories, `mkfs`, `dd` to a device, fork bomb). Everything else passes. |
 | `ruff-format.sh` | After every file edit | Runs `ruff check --fix` and `ruff format` on an edited Python file, using the repository's own `.venv` ruff when present. |
 | `prose-check.sh` | After a Markdown edit through `Edit`, `Write` or Codex's `apply_patch` | Checks the edited `.md` file against the writing rules a script can check (no semicolons or clause-joining dashes, at most 25 words in a sentence and 20 in a numbered step, at most six sentences in a paragraph) and feeds the findings back to the agent. An edit reports only the blocks it touched. Skips rule files, files outside a git repository and files under `.claude/`. Edits made with shell commands are not checked. Codex runs it once you trust it with `/hooks` in its CLI. |
+| `diff-budget.sh` | Before every file edit | Blocks the edit past 400 uncommitted added lines in the repository. See [Diff budget](#diff-budget). |
 | `stop-checks.sh` | When a turn ends | Runs `<repo>/.claude/checks.sh` if the repository provides one, and is silent otherwise. |
 
 `ruff-format.sh` reformats the whole edited file, so in a repository whose files
