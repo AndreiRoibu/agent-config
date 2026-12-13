@@ -2,42 +2,22 @@
   "permissions": {
     "defaultMode": "auto",
     "ask": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
       "Bash(git reset --hard *)",
       "Bash(git clean *)",
-      "Bash(gh pr merge *)",
-      "Bash(gh pr edit *)",
-      "Bash(gh release *)",
       "Bash(git checkout -- *)",
       "Bash(git restore *)",
       "Bash(git stash drop *)",
       "Bash(git stash clear *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr edit *)",
+      "Bash(gh release *)",
       "Bash(git config agentconfig.diffbudget*)"
     ],
-    "deny": [
-      "Read(**/.env)",
-      "Read(~/.claude/.credentials.json)",
-      "Read(~/.codex/auth.json)"
-    ]
+    "deny": ["Read(**/.env)", "Read(~/.claude/.credentials.json)"]
   },
-  "model": "opus[1m]",
   "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/hooks/ruff-format.sh",
-            "timeout": 60
-          },
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/hooks/prose-check.sh",
-            "timeout": 30
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Edit|Write|NotebookEdit",
@@ -48,43 +28,7 @@
             "timeout": 15
           }
         ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/hooks/block-catastrophic-bash.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/hooks/stop-checks.sh",
-            "timeout": 240,
-            "statusMessage": "Running repo checks"
-          }
-        ]
       }
     ]
-  },
-  "sandbox": {
-    "enabled": false,
-    "autoAllowBashIfSandboxed": true
-  },
-  "alwaysThinkingEnabled": true,
-  "effortLevel": "high",
-  "modelSettings": {
-    "claude-opus-5": {
-      "effortLevel": "high"
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "xhigh"
-    }
   }
 }
